@@ -1,7 +1,12 @@
-from openai import AsyncOpenAI
+from abc import ABC, abstractmethod
+from typing import Any
 
-from app.core.config import settings
+class LLMProvider(ABC):
 
-llm_client = AsyncOpenAI(
-    api_key=settings.openai_api_key
-)
+    @abstractmethod
+    async def generate(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        raise NotImplementedError
